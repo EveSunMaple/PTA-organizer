@@ -1,4 +1,4 @@
-import test from "node:test";
+import { onTestFinished, test } from "bun:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -13,9 +13,9 @@ import { createVault } from "../lib/vault.mjs";
 
 const entry = fileURLToPath(new URL("../index.mjs", import.meta.url));
 
-test("Linux session metadata and credentials survive independently across restarts", async (t) => {
+test("Linux session metadata and credentials survive independently across restarts", async () => {
   const env = await createTestEnv();
-  t.after(() => env.cleanup());
+  onTestFinished(() => env.cleanup());
   const open = () => new PtaOrganizerService({
     root: env.root, env: {}, clientOptions: env.service.clientOptions,
     vault: createVault({ platform: "linux", directory: env.root }),
@@ -28,9 +28,9 @@ test("Linux session metadata and credentials survive independently across restar
   assert.equal(open().vault.saved(), false);
 });
 
-test("CLI and MCP stdio read the same fixture library from outside the checkout", async (t) => {
+test("CLI and MCP stdio read the same fixture library from outside the checkout", async () => {
   const env = await createTestEnv();
-  t.after(() => env.cleanup());
+  onTestFinished(() => env.cleanup());
   await loginAndSync(env);
   const options = {
     cwd: env.root,
@@ -47,7 +47,7 @@ test("CLI and MCP stdio read the same fixture library from outside the checkout"
   assert.equal(JSON.parse(readFileSync(exported.path)).problems.length, 2);
 
   const client = new Client({ name: "standalone-test", version: "1" });
-  t.after(() => client.close());
+  onTestFinished(() => client.close());
   await client.connect(new StdioClientTransport({
     command: process.execPath, args: [entry, "serve"], cwd: env.root,
     env: { PTA_ORGANIZER_HOME: env.root, PTA_COOKIE: "" },

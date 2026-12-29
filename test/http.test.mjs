@@ -1,4 +1,4 @@
-import test, { after, before } from "node:test";
+import { afterAll, beforeAll, onTestFinished, test } from "bun:test";
 import assert from "node:assert/strict";
 import { createTestEnv, loginAndSync } from "../examples/mock-pta.mjs";
 import { startHttpServer } from "../lib/http-server.mjs";
@@ -7,14 +7,14 @@ let env;
 let server;
 let origin;
 
-before(async () => {
+beforeAll(async () => {
   env = await createTestEnv();
   await loginAndSync(env);
   server = await startHttpServer({ service: env.service, port: 0, host: "127.0.0.1" });
   origin = server.url;
 });
 
-after(async () => {
+afterAll(async () => {
   await server?.close();
   await env?.cleanup();
 });
@@ -46,6 +46,8 @@ test("GET API exposes overview, sets, search and problem details", async () => {
   assert.equal(overview.auth.authenticated, true);
   assert.equal(overview.counts.problems, 9);
   assert.ok(overview.app.appDir);
+  assert.equal(overview.app.bun, Bun.version);
+  assert.equal(overview.app.bunPath, process.execPath);
 
   const sets = await fetch(`${origin}/api/sets?query=${encodeURIComponent("算法")}`).then((response) => response.json());
   assert.equal(sets.total, 1);
@@ -125,6 +127,7 @@ test("settings and auth endpoints work, logout clears local session", async () =
   const settings = await fetch(`${origin}/api/settings`).then((response) => response.json());
   assert.equal(settings.auth.authenticated, true);
   assert.equal(settings.vault.kind, "memory");
+  assert.equal(settings.server.bun, Bun.version);
 
   const refreshed = await fetch(`${origin}/api/auth/refresh`, { method: "POST" }).then((response) => response.json());
   assert.equal(refreshed.authenticated, true);
@@ -138,9 +141,9 @@ test("settings and auth endpoints work, logout clears local session", async () =
   assert.equal(overview.counts.problems >= 9, true);
 });
 
-test("demo mode blocks real sign-in and session changes", async (t) => {
+test("demo mode blocks real sign-in and session changes", async () => {
   const demo = await startHttpServer({ service: env.service, demo: true, port: 0 });
-  t.after(() => demo.close());
+  onTestFinished(() => demo.close());
   const overview = await fetch(demo.url + "/api/overview").then((r) => r.json());
   assert.equal(overview.app.demo, true);
   for (const action of ["login-browser", "cookie", "logout", "refresh"]) {

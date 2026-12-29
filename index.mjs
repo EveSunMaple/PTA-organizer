@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -13,37 +13,37 @@ import { runMcpServer } from "./lib/mcp-server.mjs";
 const HELP = `${APP_LABEL} ${APP_VERSION} — PTA 题目与答案的本地整理工具
 
 常用命令
-  node index.mjs ui [--port 17860] [--host 127.0.0.1] [--open]
+  bun index.mjs ui [--port 17860] [--host 127.0.0.1] [--open]
       启动本地网页，做题集浏览、按题型查看、搜索、导出和浏览器登录。
-  node index.mjs login [--cookie 'PTASession=...'] [--cookie-file 文件]
+  bun index.mjs login [--cookie 'PTASession=...'] [--cookie-file 文件]
       打开 Chrome/Edge 手动登录 PTA（推荐），或导入 Cookie。
-  node index.mjs status [--json]
+  bun index.mjs status [--json]
       查看登录状态、已同步题目集/题目数量与答案覆盖。
-  node index.mjs sync --new [--no-answers]
+  bun index.mjs sync --new [--no-answers]
       刷新题目集目录并同步所有尚未同步的题目集（含答案）。
-  node index.mjs sync --id 123456 [--id 234567] [--no-answers]
+  bun index.mjs sync --id 123456 [--id 234567] [--no-answers]
       同步指定题目集（重抓题目与答案）。
-  node index.mjs sync --all [--no-answers] [--max-sets N]
+  bun index.mjs sync --all [--no-answers] [--max-sets N]
       刷新目录并重抓全部可访问题目集。
-  node index.mjs sync --catalog
+  bun index.mjs sync --catalog
       只刷新「全部题目集」目录。
-  node index.mjs sync --answers-only [--id ID]
+  bun index.mjs sync --answers-only [--id ID]
       只重取已有题目的答案（平台标准答案 + 我的最近提交）。
-  node index.mjs catalog [--query 关键字] [--filter all|synced|unsynced|active|ended] [--json]
+  bun index.mjs catalog [--query 关键字] [--filter all|synced|unsynced|active|ended] [--json]
       查看本地题目集目录。
-  node index.mjs show <题目集ID> [--type TYPE] [--json]
+  bun index.mjs show <题目集ID> [--type TYPE] [--json]
       查看一个题目集和题型统计。
-  node index.mjs search <关键字> [--type TYPE] [--set ID] [--limit N] [--json]
+  bun index.mjs search <关键字> [--type TYPE] [--set ID] [--limit N] [--json]
       搜索本地已同步题目（题干、选项、答案）。
-  node index.mjs types [--json]
+  bun index.mjs types [--json]
       查看各题型的题量/答案覆盖。
-  node index.mjs export <题目集ID> [--format md|json] [--type TYPE] [--out FILE]
+  bun index.mjs export <题目集ID> [--format md|json] [--type TYPE] [--out FILE]
       导出 Markdown 或 JSON（默认写入数据目录的 exports/）。
-  node index.mjs where
+  bun index.mjs where
       打印数据目录与导出目录。
-  node index.mjs logout
+  bun index.mjs logout
       清除本机保存的 PTA 登录会话（不删除题库）。
-  node index.mjs serve
+  bun index.mjs serve
       以 MCP stdio 服务启动（用于支持 MCP 的本地客户端）。
 
 环境变量
@@ -113,7 +113,7 @@ function formatTime(value) {
 
 function printSetTable(sets) {
   if (!sets.length) {
-    console.log("没有匹配的题目集。可先运行：node index.mjs sync --new");
+    console.log("没有匹配的题目集。可先运行：bun index.mjs sync --new");
     return;
   }
   for (const row of sets) {
@@ -131,13 +131,13 @@ function printAuth(auth) {
   if (auth.authenticated) {
     console.log(`PTA 已连接：${auth.user?.nickname ?? "（未知昵称）"} · 来源 ${auth.source}`);
   } else if (auth.state === "expired") {
-    console.log("PTA 登录已失效，请运行：node index.mjs login");
+    console.log("PTA 登录已失效，请运行：bun index.mjs login");
   } else if (auth.state === "unreachable") {
     console.log("已保存登录态，但暂时无法连接 PTA。请检查网络后重试。");
   } else if (auth.state === "vault_error") {
     console.log(`无法读取系统安全存储：${auth.error?.message ?? "未知错误"}`);
   } else {
-    console.log("尚未连接 PTA。请运行：node index.mjs login");
+    console.log("尚未连接 PTA。请运行：bun index.mjs login");
   }
 }
 
@@ -340,7 +340,7 @@ async function commandShow(argv) {
   }
   console.log(`${data.set.name}（${data.set.id}）`);
   if (!data.synced) {
-    console.log("尚未同步。运行：node index.mjs sync --id " + setId);
+    console.log("尚未同步。运行：bun index.mjs sync --id " + setId);
     return;
   }
   console.log(`${data.set.organizationName || "（无单位）"} · ${data.set.problemCount} 题 · 同步于 ${formatTime(data.set.fetchedAt)}`);

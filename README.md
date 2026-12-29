@@ -8,11 +8,11 @@
 
 ## 先试用，再登录
 
-安装 Node.js 22 或更高版本，在项目根目录运行以下命令。
+安装 [Bun](https://bun.sh/)（推荐 1.4.4），在项目根目录运行以下命令。
 
 ```sh
-npm ci
-npm run demo
+bun install --frozen-lockfile
+bun run demo
 ```
 
 打开终端打印的本机地址。演示包含 3 个题目集，其中 2 个已同步，共 9 道题、6 种题型。试试搜索「快速排序」，或者打开「算法入门」里的「栈的特点」，看看通过记录和标准答案有什么区别。
@@ -22,7 +22,7 @@ npm run demo
 ## 拉取自己的题目
 
 ```sh
-npm start -- --open
+bun run start --open
 ```
 
 1. 打开 [本地题册](http://127.0.0.1:17860)，进入「设置 → 浏览器登录」。在新开的 Chrome 或 Edge 窗口中手动登录 PTA。
@@ -49,14 +49,14 @@ npm start -- --open
 可以跳过 Web 直接使用 CLI。下面的 `123456` 代表从目录中查到的题目集 ID。
 
 ```sh
-node index.mjs login
-node index.mjs sync --catalog
-node index.mjs catalog --filter unsynced
-node index.mjs sync --id 123456
-node index.mjs show 123456
-node index.mjs search 快速排序
-node index.mjs export 123456 --type PROGRAMMING --format md
-node index.mjs export 123456 --format json --out ./data/practice.json
+bun index.mjs login
+bun index.mjs sync --catalog
+bun index.mjs catalog --filter unsynced
+bun index.mjs sync --id 123456
+bun index.mjs show 123456
+bun index.mjs search 快速排序
+bun index.mjs export 123456 --type PROGRAMMING --format md
+bun index.mjs export 123456 --format json --out ./data/practice.json
 ```
 
 | 命令或参数 | 作用 |
@@ -69,17 +69,17 @@ node index.mjs export 123456 --format json --out ./data/practice.json
 | `types` / `where` | 查看题型统计或数据目录。 |
 | `status --refresh` / `logout` | 验证登录状态或清除本机会话，退出后保留题库。 |
 
-运行 `node index.mjs --help` 查看参数。同步按顺序发送请求，默认间隔约 300 毫秒。Web、CLI 和 MCP 共用同步锁。
+运行 `bun index.mjs --help` 查看参数。同步按顺序发送请求，默认间隔约 300 毫秒。Web、CLI 和 MCP 共用同步锁。
 
 ## 接入 MCP（可选）
 
-在 Web 的「AI 接入」页面复制本机配置，合并到支持 stdio 的客户端设置。也可以手动填写以下配置，将路径换为本机的绝对路径。客户端会自行启动服务，无需保持 Web 运行。
+在 Web 的「AI 接入」页面复制本机配置，合并到支持 stdio 的客户端设置。也可以手动填写以下配置，将脚本路径换为本机的绝对路径。如果客户端找不到 bun，请将 command 也换成 Bun 可执行文件的绝对路径。客户端会自行启动服务，无需保持 Web 运行。
 
 ```json
 {
   "mcpServers": {
     "pta_organizer": {
-      "command": "node",
+      "command": "bun",
       "args": ["/path/to/pta-organizer/index.mjs", "serve"]
     }
   }
@@ -104,7 +104,7 @@ node index.mjs export 123456 --format json --out ./data/practice.json
 - 默认沿用旧版题册的数据目录和登录方式。同一台机器上的两份程序会读写同一份题库和登录状态。要单独使用另一套题库，请在启动前设置 `PTA_ORGANIZER_HOME` 为新的绝对路径并重新登录。
 - `sets/` 保存结构化题目，`exports/` 保存按题型生成的 Markdown。`catalog.json` 是题目集目录，`session.json` 只记录账号摘要和时间。请勿公开上传数据目录、Cookie、个人提交或课程题库。
 - 也可临时设置 `PTA_COOKIE`，它优先于本地凭据。避免把 Cookie 写在命令行参数、MCP 配置或仓库中。
-- 网页默认仅监听 `127.0.0.1`，没有额外的访问密码。请勿暴露到公网。端口冲突时运行 `npm start -- --port 18000`。
+- 网页默认仅监听 `127.0.0.1`，没有额外的访问密码。请勿暴露到公网。端口冲突时运行 `bun run start --port 18000`。
 
 ## 常见问题
 
@@ -116,10 +116,10 @@ node index.mjs export 123456 --format json --out ./data/practice.json
 ## 开发
 
 ```sh
-npm ci
-npm test
-npm run build:css
-npm run test:ui
+bun install --frozen-lockfile
+bun test
+bun run build:css
+bun run test:ui
 ```
 
 离线测试使用本机模拟的 PTA 接口，覆盖拉取、答案归类、导出、Web API、CLI 和 MCP。界面检查需要本机 Chrome，生成的截图位于 `ui-screenshots/`。修改网页样式后请重新生成 `web/styles.css`，正常运行无需构建。

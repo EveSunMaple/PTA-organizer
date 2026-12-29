@@ -1,4 +1,4 @@
-import test from "node:test";
+import { test } from "bun:test";
 import assert from "node:assert/strict";
 import { normalizeProblem } from "../lib/normalize.mjs";
 import { richTextToMarkdown } from "../lib/markdown.mjs";

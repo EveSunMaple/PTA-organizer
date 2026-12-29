@@ -1,4 +1,4 @@
-import test, { after, before } from "node:test";
+import { afterAll, beforeAll, test } from "bun:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -11,12 +11,12 @@ import { runSyncOperation } from "../lib/sync-runner.mjs";
 
 let env;
 
-before(async () => {
+beforeAll(async () => {
   env = await createTestEnv();
   await loginAndSync(env);
 });
 
-after(async () => {
+afterAll(async () => {
   await env?.cleanup();
 });
 

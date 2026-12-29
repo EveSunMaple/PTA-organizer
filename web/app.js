@@ -1179,12 +1179,12 @@ function renderAiPage(token) {
   if (!state.overview) return;
   const o = state.overview;
   const appDir = o.app.appDir || "";
-  const nodePath = o.app.nodePath || "node";
+  const bunPath = o.app.bunPath || "bun";
   const entry = appDir ? `${appDir}/index.mjs` : "index.mjs";
   const config = {
     mcpServers: {
       pta_organizer: {
-        command: nodePath,
+        command: bunPath,
         args: [entry, "serve"],
         ...(o.app.customHome ? { env: { PTA_ORGANIZER_HOME: o.app.dataDir } } : {}),
       },
@@ -1285,7 +1285,7 @@ function renderAiPage(token) {
 
         <section class="soft-card rounded-3xl p-5 sm:p-6">
           <p class="eyebrow">MCP config</p>
-          ${o.app.demo ? '<p class="mt-2 text-sm">演示数据仅在本页可用。运行 npm start 后，到「AI 接入」复制正式配置。</p>' : `
+          ${o.app.demo ? '<p class="mt-2 text-sm">演示数据仅在本页可用。运行 bun run start 后，到「AI 接入」复制正式配置。</p>' : `
           <h2 class="mt-1 text-xl font-extrabold tracking-tight">连接 MCP 客户端</h2>
           <p class="mt-2 text-xs leading-relaxed text-base-content/45">将下方配置合并到客户端的 MCP 设置中，重启客户端后调用 pta_status 检查连接。</p>
           <pre class="mt-3 max-h-56 overflow-auto rounded-2xl border hairline bg-base-200/60 p-3 font-mono text-[11px] leading-relaxed text-base-content/70 whitespace-pre-wrap break-all">${esc(configText)}</pre>
@@ -1378,7 +1378,7 @@ async function renderSettingsPage(token) {
     presentation.title = "示例账号";
     presentation.text = "仅连接本机模拟服务，不会访问你的 PTA 账号。";
     presentation.badge = '<span class="badge badge-info badge-soft badge-sm">演示</span>';
-    authActions = '<p class="text-sm">运行 npm start 后可使用自己的账号。</p>';
+    authActions = '<p class="text-sm">运行 bun run start 后可使用自己的账号。</p>';
   } else if (envActive) {
     authActions = `<div role="alert" class="alert alert-info alert-soft text-sm">${icon("info", "size-5 shrink-0")}<span>当前登录态由 <code class="code-inline">PTA_COOKIE</code> 环境变量提供。要改用本机安全存储登录，请移除该环境变量后重启服务。</span></div>`;
   } else if (active) {
@@ -1463,7 +1463,7 @@ async function renderSettingsPage(token) {
           <p class="eyebrow">About</p>
           <h2 class="mt-1 text-xl font-extrabold tracking-tight">PTA 题册 <span class="font-mono text-sm font-medium text-base-content/35">v${esc(settings.server.version)}</span></h2>
           <dl class="mt-4 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-2 text-xs">
-            <dt class="text-base-content/40">运行平台</dt><dd class="font-mono text-base-content/65">${esc(settings.server.platform)} · Node ${esc(settings.server.node)}</dd>
+            <dt class="text-base-content/40">运行平台</dt><dd class="font-mono text-base-content/65">${esc(settings.server.platform)} · Bun ${esc(settings.server.bun)}</dd>
             <dt class="text-base-content/40">MCP 服务</dt><dd class="font-mono text-base-content/65">pta_organizer</dd>
             <dt class="text-base-content/40">界面</dt><dd class="text-base-content/65">本机 Web · 无需外网资源</dd>
           </dl>

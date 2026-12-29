@@ -1,4 +1,4 @@
-// Manual visual smoke test + screenshots. Usage: node scripts/ui-smoke.mjs [outDir]
+// Manual visual smoke test + screenshots. Usage: bun scripts/ui-smoke.mjs [outDir]
 import path from "node:path";
 import fs from "node:fs";
 import { chromium } from "playwright-core";

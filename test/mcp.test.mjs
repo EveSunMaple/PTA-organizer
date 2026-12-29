@@ -1,4 +1,4 @@
-import test, { after, before } from "node:test";
+import { afterAll, beforeAll, test } from "bun:test";
 import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
@@ -9,7 +9,7 @@ let env;
 let client;
 let mcpServer;
 
-before(async () => {
+beforeAll(async () => {
   env = await createTestEnv();
   await loginAndSync(env);
   mcpServer = createMcpServer(env.service);
@@ -18,7 +18,7 @@ before(async () => {
   await Promise.all([client.connect(clientTransport), mcpServer.connect(serverTransport)]);
 });
 
-after(async () => {
+afterAll(async () => {
   await client?.close();
   await mcpServer?.close();
   await env?.cleanup();

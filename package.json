@@ -7,16 +7,16 @@
     "pta-organizer": "index.mjs"
   },
   "scripts": {
-    "start": "node index.mjs ui",
-    "web": "node index.mjs ui",
-    "demo": "node scripts/demo.mjs",
-    "mcp": "node index.mjs serve",
-    "build:css": "tailwindcss -i ./web/app.css -o ./web/styles.css --minify",
-    "test": "node --test",
-    "test:ui": "node scripts/ui-smoke.mjs"
+    "start": "bun index.mjs ui",
+    "web": "bun index.mjs ui",
+    "demo": "bun scripts/demo.mjs",
+    "mcp": "bun index.mjs serve",
+    "build:css": "bun run --bun tailwindcss -i ./web/app.css -o ./web/styles.css --minify",
+    "test": "bun test",
+    "test:ui": "bun scripts/ui-smoke.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "bun": ">=1.4.0"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -47,5 +47,6 @@
     "examples/mock-pta.mjs",
     "scripts/demo.mjs",
     "docs/images/*.png"
-  ]
+  ],
+  "packageManager": "bun@1.4.4"
 }
