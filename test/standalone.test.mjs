@@ -47,12 +47,17 @@ test("CLI and MCP stdio read the same fixture library from outside the checkout"
   assert.equal(JSON.parse(readFileSync(exported.path)).problems.length, 2);
 
   const client = new Client({ name: "standalone-test", version: "1" });
-  onTestFinished(() => client.close());
-  await client.connect(new StdioClientTransport({
-    command: process.execPath, args: [entry, "serve"], cwd: env.root,
-    env: { PTA_ORGANIZER_HOME: env.root, PTA_COOKIE: "" },
-  }));
-  assert.equal((await client.listTools()).tools.length, 10);
-  const result = await client.callTool({ name: "pta_search_problems", arguments: { query: "快速排序" } });
-  assert.equal(result.structuredContent.items[0].id, found.items[0].id);
+  // Bun runs onTestFinished callbacks in registration order. Close the MCP
+  // child in `finally` so env.cleanup() can remove its cwd on Windows.
+  try {
+    await client.connect(new StdioClientTransport({
+      command: process.execPath, args: [entry, "serve"], cwd: env.root,
+      env: { PTA_ORGANIZER_HOME: env.root, PTA_COOKIE: "" },
+    }));
+    assert.equal((await client.listTools()).tools.length, 10);
+    const result = await client.callTool({ name: "pta_search_problems", arguments: { query: "快速排序" } });
+    assert.equal(result.structuredContent.items[0].id, found.items[0].id);
+  } finally {
+    await client.close();
+  }
 });
