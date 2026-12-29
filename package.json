@@ -46,6 +46,8 @@
     "web/styles.css",
     "examples/mock-pta.mjs",
     "scripts/demo.mjs",
+    "docs/*.md",
+    "AGENTS.md",
     "docs/images/*.png"
   ],
   "packageManager": "bun@1.4.4"

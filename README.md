@@ -6,6 +6,14 @@
 
 ![用合成数据展示的题册总览，包括题型分布、答案覆盖率和最近同步的题目集](docs/images/overview.png)
 
+## 一句话，把题册装进课程目录
+
+把下面这句话发给能执行终端和浏览器的 AI agent（T3 Code / Claude Code / Codex / OpenCode 等），把 `<课程目录>` 换成你的目录：
+
+> 使用 https://github.com/EveSunMaple/PTA-organizer ：按仓库的 docs/agent-install.md 安装，把我在 PTA 上可见的全部题目与答案同步到本地，按题型整理到 `<课程目录>` 下的 PTA题册，并把 `pta_organizer` MCP 注册进我的 harness，让我以后可以直接让你从这个题册里查题。
+
+它会依次完成：安装 → 浏览器登录 → `sync --all` → `export-all` → 注册 harness 的 MCP → 验收。完整的 agent 步骤见 [docs/agent-install.md](docs/agent-install.md)。
+
 ## 先试用，再登录
 
 安装 [Bun](https://bun.sh/)（推荐 1.4.4），在项目根目录运行以下命令。
@@ -70,6 +78,12 @@ bun index.mjs export 123456 --format json --out ./data/practice.json
 | `status --refresh` / `logout` | 验证登录状态或清除本机会话，退出后保留题库。 |
 
 运行 `bun index.mjs --help` 查看参数。同步按顺序发送请求，默认间隔约 300 毫秒。Web、CLI 和 MCP 共用同步锁。
+
+把全部已同步题目集整理进课程目录（写入 `<课程目录>/PTA题册/`，包含索引、manifest 和每个题目集一份 Markdown；不改目录里已有的其他文件）：
+
+```sh
+bun index.mjs export-all --out "/path/to/课程目录"
+```
 
 ## 接入 MCP（可选）
 

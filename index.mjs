@@ -9,6 +9,7 @@ import { OrganizerError, toErrorJSON } from "./lib/errors.mjs";
 import { runSyncOperation } from "./lib/sync-runner.mjs";
 import { startHttpServer } from "./lib/http-server.mjs";
 import { runMcpServer } from "./lib/mcp-server.mjs";
+import { exportCourse } from "./lib/course-export.mjs";
 
 const HELP = `${APP_LABEL} ${APP_VERSION} — PTA 题目与答案的本地整理工具
 
@@ -39,6 +40,8 @@ const HELP = `${APP_LABEL} ${APP_VERSION} — PTA 题目与答案的本地整理
       查看各题型的题量/答案覆盖。
   bun index.mjs export <题目集ID> [--format md|json] [--type TYPE] [--out FILE]
       导出 Markdown 或 JSON（默认写入数据目录的 exports/）。
+  bun index.mjs export-all --out <课程目录>
+      把全部已同步题目集整理到 <课程目录>/PTA题册/（index.md + 每个题集一份 Markdown）。
   bun index.mjs where
       打印数据目录与导出目录。
   bun index.mjs logout
@@ -394,6 +397,26 @@ async function commandExport(argv) {
   else console.log(`已导出（${Buffer.byteLength(output.content)} 字节）：${outPath}`);
 }
 
+async function commandExportAll(argv) {
+  const { values } = parseOptions(argv, {
+    out: { type: "string", short: "o" },
+    json: { type: "boolean", short: "j" },
+  });
+  if (!values.out) {
+    throw new OrganizerError("INVALID_ARGUMENT", "用法：export-all --out <课程目录>");
+  }
+  const result = exportCourse(makeService(), values.out);
+  if (values.json) {
+    printJson(result);
+    return;
+  }
+  console.log(`已整理 ${result.totals.sets} 个题目集、${result.totals.problems} 道题：${result.outputDir}`);
+  console.log(`索引：${result.indexFile}`);
+  console.log(
+    `标准答案 ${result.totals.standard} · 我的通过 ${result.totals.accepted} · 仅有作答 ${result.totals.submitted} · 暂无答案 ${result.totals.none}`,
+  );
+}
+
 async function commandUi(argv) {
   const { values } = parseOptions(argv, {
     port: { type: "string" },
@@ -461,6 +484,7 @@ async function main() {
   if (command === "catalog" || command === "sets") return commandCatalog(rest);
   if (command === "show") return commandShow(rest);
   if (command === "types") return commandTypes(rest);
+  if (command === "export-all") return commandExportAll(rest);
   if (command === "export") return commandExport(rest);
   if (command === "where") return commandWhere(rest);
   throw new OrganizerError("UNKNOWN_COMMAND", `未知命令：${command}\n\n${HELP}`);
