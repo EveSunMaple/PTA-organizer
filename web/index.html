@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f4ec" />
+    <title>PTA 题册 · 本地学习资料库</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24"><path d="M2 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h6z"/></symbol>
+      <symbol id="i-types" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.2L5 10l5.1 1.8L12 17l1.9-5.2L19 10l-5.1-1.8z"/><path d="m19 16 .7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/><path d="m5 3 .6 1.5L7 5.1l-1.4.5L5 7l-.6-1.4L3 5.1l1.4-.6z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16.1a5.5 5.5 0 0 1 7 0M12 20h.01M2 9a15 15 0 0 1 20 0"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 4h16l-6.5 8v6l-3 2v-8z"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="m5.5 5.1-3.2 6.9v7a2 2 0 0 0 2 2h15.4a2 2 0 0 0 2-2v-7l-3.2-6.9a2 2 0 0 0-1.8-1.1H7.3a2 2 0 0 0-1.8 1.1z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    </svg>
+
+    <div class="drawer min-h-screen lg:drawer-open">
+      <input id="nav-drawer" type="checkbox" class="drawer-toggle" />
+
+      <div class="drawer-content app-backdrop flex min-h-screen flex-col">
+        <header class="sticky top-0 z-30 border-b bg-base-100/80 backdrop-blur-xl hairline">
+          <div class="navbar mx-auto min-h-16 w-full max-w-[1500px] px-3 sm:px-5 lg:px-8">
+            <div class="navbar-start gap-1 lg:hidden">
+              <label for="nav-drawer" class="btn btn-square btn-ghost btn-sm" aria-label="打开导航菜单">
+                <svg class="size-5"><use href="#i-menu"></use></svg>
+              </label>
+              <a href="#/overview" class="flex items-center gap-2.5">
+                <span class="grid size-8 place-items-center rounded-[10px] bg-primary text-primary-content"><span class="display-title text-lg font-black leading-none">题</span></span>
+                <span class="text-[15px] font-extrabold tracking-tight">PTA 题册</span>
+              </a>
+            </div>
+            <div class="navbar-start hidden lg:flex">
+              <div id="top-context" class="flex items-center gap-3 text-sm text-base-content/55">
+                <span class="eyebrow">工作台</span>
+                <span class="hidden h-3.5 w-px bg-base-content/15 xl:inline-block"></span>
+                <span id="top-context-label" class="hidden text-base-content/60 xl:inline">把练习整理成自己的资料</span>
+              </div>
+            </div>
+            <div class="navbar-end gap-1.5 sm:gap-2">
+              <span id="sync-pill" class="hidden items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary sm:inline-flex">
+                <span class="loading loading-spinner loading-xs"></span>
+                <span id="sync-pill-text">同步中…</span>
+              </span>
+              <button id="theme-toggle" type="button" class="btn btn-ghost btn-circle btn-sm" aria-label="切换明暗主题" title="切换明暗主题">
+                <svg class="size-[18px]"><use id="theme-icon" href="#i-moon"></use></svg>
+              </button>
+              <a id="account-chip" href="#/settings" class="hidden items-center gap-2 rounded-full border hairline bg-base-100 px-2 py-1 pr-3 text-xs font-semibold text-base-content/70 transition hover:border-primary/30 hover:text-base-content sm:flex">
+                <span id="account-dot" class="ml-1 size-2 rounded-full bg-base-content/25"></span>
+                <span id="account-label">连接 PTA</span>
+              </a>
+            </div>
+          </div>
+          <div id="top-progress" class="hidden h-1 w-full overflow-hidden bg-base-200">
+            <div id="top-progress-bar" class="h-full bg-primary transition-[width] duration-500" style="width: 0%"></div>
+          </div>
+        </header>
+
+        <div id="demo-notice" hidden class="bg-primary px-4 py-2 text-center text-sm text-primary-content">演示模式 · 全部题目和同步结果均为示例，关闭服务后清空</div>
+        <main id="view" class="mx-auto w-full max-w-[1500px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-10" aria-live="polite">
+          <div class="flex min-h-[50vh] items-center justify-center gap-3 text-sm text-base-content/50">
+            <span class="loading loading-spinner loading-md"></span>
+            正在打开题册…
+          </div>
+        </main>
+
+        <footer class="mx-auto flex w-full max-w-[1500px] flex-col gap-2 px-4 pb-8 text-xs text-base-content/40 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p class="flex items-center gap-2"><span class="inline-block size-1.5 rounded-full bg-primary/50"></span> PTA 题册 · 本机阅读资料</p>
+          <p>题目来自 PTA · 只读同步 · 不上传云端</p>
+        </footer>
+      </div>
+
+      <div class="drawer-side z-50">
+        <label for="nav-drawer" aria-label="关闭导航菜单" class="drawer-overlay"></label>
+        <aside class="flex min-h-full w-72 flex-col border-r bg-base-100 px-5 py-5 hairline">
+          <a href="#/overview" class="flex items-center gap-3 px-1">
+            <span class="grid size-11 place-items-center rounded-[14px] bg-primary text-primary-content shadow-sm"><span class="display-title text-2xl font-black leading-none">题</span></span>
+            <span>
+              <span class="block text-[18px] font-extrabold tracking-tight">PTA 题册</span>
+              <span class="block text-[10px] font-bold uppercase tracking-[0.18em] text-base-content/40">Local study library</span>
+            </span>
+          </a>
+
+          <nav id="side-nav" class="menu mt-8 w-full gap-1 p-0" aria-label="主导航">
+            <li><a href="#/overview" class="side-link" data-section="overview"><svg><use href="#i-home"></use></svg><span>总览</span></a></li>
+            <li><a href="#/sets" class="side-link" data-section="sets"><svg><use href="#i-library"></use></svg><span>题目集</span></a></li>
+            <li><a href="#/types" class="side-link" data-section="types"><svg><use href="#i-types"></use></svg><span>题型索引</span></a></li>
+            <li><a href="#/search" class="side-link" data-section="search"><svg><use href="#i-search"></use></svg><span>搜索</span></a></li>
+            <li class="mt-4"><div class="eyebrow px-3 pb-1 pt-2">给 AI</div></li>
+            <li><a href="#/ai" class="side-link" data-section="ai"><svg><use href="#i-sparkles"></use></svg><span>AI 接入</span><span class="ml-auto rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold tracking-wide text-primary">MCP</span></a></li>
+            <li><a href="#/settings" class="side-link" data-section="settings"><svg><use href="#i-sliders"></use></svg><span>设置</span></a></li>
+          </nav>
+
+          <div class="mt-auto space-y-3 pt-8">
+            <div class="rounded-2xl border border-primary/15 bg-primary/5 p-4">
+              <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-primary"><svg class="size-3.5"><use href="#i-lock"></use></svg>只保存在本机</div>
+              <p class="mt-2 text-xs leading-relaxed text-base-content/60">题目与答案留在电脑里，通过 MCP 直接给 AI 读取。不需要复制粘贴。</p>
+            </div>
+            <a id="side-auth" href="#/settings" class="block rounded-2xl border hairline bg-base-200/60 p-4 transition hover:border-primary/30">
+              <div class="flex items-start gap-3">
+                <span id="side-auth-dot" class="mt-1.5 size-2 shrink-0 rounded-full bg-base-content/25"></span>
+                <div class="min-w-0">
+                  <p id="side-auth-title" class="text-sm font-bold">尚未连接 PTA</p>
+                  <p id="side-auth-sub" class="mt-1 text-xs leading-relaxed text-base-content/50">点击这里登录，开始整理题目</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <dialog id="problem-dialog" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box flex max-h-[90vh] w-[min(56rem,95vw)] max-w-none flex-col overflow-hidden p-0 sm:rounded-[1.6rem]">
+        <div id="problem-dialog-content" class="flex min-h-0 flex-1 flex-col"></div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button aria-label="关闭题目详情">关闭</button></form>
+    </dialog>
+
+    <dialog id="sync-dialog" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box w-[min(32rem,92vw)] max-w-none">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="eyebrow">Sync from PTA</p>
+            <h3 id="sync-dialog-title" class="mt-2 text-xl font-extrabold tracking-tight">同步题目</h3>
+          </div>
+          <button type="button" class="btn btn-ghost btn-circle btn-sm" data-close-dialog="sync-dialog" aria-label="关闭">
+            <svg class="size-4"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <p id="sync-dialog-desc" class="mt-3 text-sm leading-relaxed text-base-content/65"></p>
+        <label class="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border hairline bg-base-200/45 p-3.5">
+          <input id="sync-with-answers" type="checkbox" class="checkbox checkbox-primary checkbox-sm mt-0.5" checked />
+          <span>
+            <span class="block text-sm font-bold">同时读取答案</span>
+            <span class="mt-1 block text-xs leading-relaxed text-base-content/55">读取平台公开的标准答案，以及我的最近一次提交。不会提交答案，也不会开始考试。</span>
+          </span>
+        </label>
+        <div class="modal-action mt-6">
+          <button type="button" class="btn btn-ghost" data-close-dialog="sync-dialog">先不同步</button>
+          <button id="sync-dialog-confirm" type="button" class="btn btn-primary">
+            <svg class="size-4"><use href="#i-refresh"></use></svg>
+            开始同步
+          </button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button aria-label="关闭同步弹窗">关闭</button></form>
+    </dialog>
+
+    <dialog id="cookie-dialog" class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box w-[min(42rem,94vw)] max-w-none">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="eyebrow">Alternative sign-in</p>
+            <h3 class="mt-2 text-xl font-extrabold tracking-tight">粘贴 PTA Cookie</h3>
+          </div>
+          <button type="button" class="btn btn-ghost btn-circle btn-sm" data-close-dialog="cookie-dialog" aria-label="关闭">
+            <svg class="size-4"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+        <div role="alert" class="alert alert-info alert-soft mt-4 text-sm">
+          <svg class="size-5 shrink-0"><use href="#i-info"></use></svg>
+          <span>推荐使用「浏览器登录」。如果已经登录过 PTA，也可以在 DevTools 中复制请求头里的 Cookie 值。</span>
+        </div>
+        <label class="mt-4 block">
+          <span class="mb-2 block text-sm font-bold">Cookie 值</span>
+          <textarea id="cookie-input" class="textarea textarea-bordered h-36 w-full font-mono text-xs leading-relaxed" placeholder="PTASession=...; JSESSIONID=..." spellcheck="false" autocomplete="off"></textarea>
+        </label>
+        <div id="cookie-error" class="alert alert-error alert-soft mt-3 hidden text-sm" role="alert"></div>
+        <div class="modal-action mt-5">
+          <button type="button" class="btn btn-ghost" data-close-dialog="cookie-dialog">取消</button>
+          <button id="cookie-submit" type="button" class="btn btn-primary">验证并保存</button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button aria-label="关闭 Cookie 弹窗">关闭</button></form>
+    </dialog>
+
+    <div id="toast-region" class="toast toast-end toast-top z-[100]" aria-live="polite"></div>
+  </body>
+</html>

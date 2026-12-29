@@ -1,0 +1,51 @@
+{
+  "name": "pta-organizer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PTA 题册 · 将拼题A题目、标准答案与个人提交整理为可离线检索的本地题库，支持 Markdown / JSON 导出、Web、CLI 和 MCP。",
+  "bin": {
+    "pta-organizer": "index.mjs"
+  },
+  "scripts": {
+    "start": "node index.mjs ui",
+    "web": "node index.mjs ui",
+    "demo": "node scripts/demo.mjs",
+    "mcp": "node index.mjs serve",
+    "build:css": "tailwindcss -i ./web/app.css -o ./web/styles.css --minify",
+    "test": "node --test",
+    "test:ui": "node scripts/ui-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright-core": "^1.66.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "daisyui": "^5.5.14",
+    "tailwindcss": "^4.1.18"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pta",
+    "pintia",
+    "拼题A",
+    "题册",
+    "markdown",
+    "mcp"
+  ],
+  "files": [
+    "index.mjs",
+    "lib/*.mjs",
+    "web/*.js",
+    "web/index.html",
+    "web/favicon.svg",
+    "web/styles.css",
+    "examples/mock-pta.mjs",
+    "scripts/demo.mjs",
+    "docs/images/*.png"
+  ]
+}

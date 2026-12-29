@@ -1,0 +1,425 @@
+@import "tailwindcss";
+@source "./*.{html,js}";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "paper";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: oklch(98.2% 0.008 95);
+  --color-base-200: oklch(95.6% 0.012 95);
+  --color-base-300: oklch(89.8% 0.017 95);
+  --color-base-content: oklch(24.5% 0.026 255);
+  --color-primary: oklch(38.5% 0.085 190);
+  --color-primary-content: oklch(98% 0.008 190);
+  --color-secondary: oklch(64.5% 0.145 42);
+  --color-secondary-content: oklch(98.5% 0.012 55);
+  --color-accent: oklch(77% 0.128 87);
+  --color-accent-content: oklch(27% 0.05 80);
+  --color-neutral: oklch(25% 0.026 250);
+  --color-neutral-content: oklch(96.5% 0.007 95);
+  --color-info: oklch(60% 0.11 235);
+  --color-info-content: oklch(98% 0.01 235);
+  --color-success: oklch(53% 0.125 155);
+  --color-success-content: oklch(98% 0.012 155);
+  --color-warning: oklch(75% 0.14 80);
+  --color-warning-content: oklch(25% 0.04 75);
+  --color-error: oklch(56% 0.18 26);
+  --color-error-content: oklch(98% 0.01 25);
+  --radius-selector: 0.75rem;
+  --radius-field: 0.65rem;
+  --radius-box: 1.1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "nightink";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: oklch(21% 0.018 255);
+  --color-base-200: oklch(17.8% 0.016 255);
+  --color-base-300: oklch(30% 0.024 255);
+  --color-base-content: oklch(92% 0.01 95);
+  --color-primary: oklch(76% 0.095 185);
+  --color-primary-content: oklch(20% 0.03 190);
+  --color-secondary: oklch(73% 0.12 50);
+  --color-secondary-content: oklch(24% 0.03 45);
+  --color-accent: oklch(80% 0.115 90);
+  --color-accent-content: oklch(24% 0.035 85);
+  --color-neutral: oklch(90% 0.01 95);
+  --color-neutral-content: oklch(22% 0.02 255);
+  --color-info: oklch(70% 0.1 235);
+  --color-info-content: oklch(18% 0.03 235);
+  --color-success: oklch(72% 0.115 155);
+  --color-success-content: oklch(18% 0.03 155);
+  --color-warning: oklch(80% 0.12 80);
+  --color-warning-content: oklch(22% 0.04 75);
+  --color-error: oklch(68% 0.16 26);
+  --color-error-content: oklch(18% 0.03 25);
+  --radius-selector: 0.75rem;
+  --radius-field: 0.65rem;
+  --radius-box: 1.1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Avenir Next", "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "SimSun", serif;
+  --font-mono: "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 24%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--color-primary) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .app-backdrop {
+    background-image:
+      radial-gradient(64rem 38rem at 94% -10%, color-mix(in oklab, var(--color-primary) 9%, transparent), transparent 62%),
+      radial-gradient(46rem 30rem at 4% 22%, color-mix(in oklab, var(--color-secondary) 6%, transparent), transparent 70%);
+  }
+
+  .eyebrow {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  .hairline {
+    border-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  }
+
+  .side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.85rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .side-link:hover {
+    background: color-mix(in oklab, var(--color-base-content) 6%, transparent);
+    color: var(--color-base-content);
+  }
+
+  .side-link.is-active {
+    background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+    color: var(--color-primary);
+  }
+
+  .side-link svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--color-base-content) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--color-base-content) 5%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(to left, black 5%, transparent 75%);
+  }
+
+  .watermark {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.8;
+    color: color-mix(in oklab, var(--color-primary) 9%, transparent);
+    user-select: none;
+  }
+
+  .soft-card {
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 88%, transparent);
+    box-shadow: 0 14px 48px -30px color-mix(in oklab, var(--color-base-content) 35%, transparent);
+  }
+
+  .set-row {
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 90%, transparent);
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .set-row:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 34%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 100%, transparent);
+  }
+
+  .problem-row {
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 9%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 85%, transparent);
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .problem-row:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 38%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 100%, transparent);
+  }
+
+  .option-row {
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
+    background: color-mix(in oklab, var(--color-base-100) 70%, transparent);
+  }
+
+  .answer-panel {
+    border: 1px solid color-mix(in oklab, var(--color-success) 22%, transparent);
+    background: color-mix(in oklab, var(--color-success) 6%, var(--color-base-100));
+  }
+
+  .answer-panel-warning {
+    border-color: color-mix(in oklab, var(--color-warning) 28%, transparent);
+    background: color-mix(in oklab, var(--color-warning) 7%, var(--color-base-100));
+  }
+
+  .answer-panel-quiet {
+    border-color: color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    background: color-mix(in oklab, var(--color-base-200) 55%, transparent);
+  }
+
+  .type-rule {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 0.75rem;
+  }
+
+  .bar-track {
+    height: 6px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-base-content) 9%, transparent);
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-primary);
+  }
+
+  dialog.modal::backdrop {
+    background: color-mix(in oklab, var(--color-neutral) 45%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  dialog .modal-box {
+    background: var(--color-base-100);
+  }
+
+  .code-inline {
+    border-radius: 0.35rem;
+    background: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+    padding: 0.12rem 0.38rem;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+  }
+
+  .md-body {
+    color: var(--color-base-content);
+    font-size: 0.96rem;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+  }
+
+  .md-body > :first-child {
+    margin-top: 0;
+  }
+
+  .md-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  .md-body h1,
+  .md-body h2,
+  .md-body h3,
+  .md-body h4,
+  .md-body h5,
+  .md-body h6 {
+    margin: 1.35em 0 0.5em;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .md-body h1 { font-size: 1.35rem; }
+  .md-body h2 { font-size: 1.2rem; }
+  .md-body h3 { font-size: 1.05rem; }
+
+  .md-body p {
+    margin: 0.72em 0;
+  }
+
+  .md-body ul,
+  .md-body ol {
+    margin: 0.65em 0;
+    padding-left: 1.4rem;
+  }
+
+  .md-body ul { list-style: disc; }
+  .md-body ol { list-style: decimal; }
+
+  .md-body li {
+    margin: 0.25em 0;
+  }
+
+  .md-body code {
+    border-radius: 0.35rem;
+    background: color-mix(in oklab, var(--color-base-content) 7%, transparent);
+    padding: 0.12em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+
+  .md-body pre {
+    margin: 0.9em 0;
+    border-radius: 0.8rem;
+    background: var(--color-neutral);
+    color: var(--color-neutral-content);
+    padding: 0.95rem 1.05rem;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .md-body pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    white-space: pre;
+  }
+
+  .md-body a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .md-body img {
+    max-width: 100%;
+    height: auto;
+    margin: 0.8em 0;
+    border-radius: 0.65rem;
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    background: #fff;
+  }
+
+  .md-body blockquote {
+    margin: 0.8em 0;
+    border-left: 3px solid var(--color-primary);
+    padding: 0.1em 0 0.1em 0.85em;
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+  }
+
+  .md-body hr {
+    margin: 1.4em 0;
+    border: 0;
+    border-top: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  }
+
+  .md-body table {
+    width: 100%;
+    margin: 0.9em 0;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .md-body th,
+  .md-body td {
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 13%, transparent);
+    padding: 0.5em 0.65em;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .md-body th {
+    background: color-mix(in oklab, var(--color-base-content) 5%, transparent);
+    font-weight: 650;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-base-content) 22%, transparent) transparent;
+  }
+
+  .animate-rise {
+    animation: rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-rise-delay {
+    animation: rise 420ms 70ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
